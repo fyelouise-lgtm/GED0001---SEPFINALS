@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix | Digital Portfolio Hub</title>
+    <style>
+        :root {
+            --netflix-red: #E50914;
+            --bg-black: #141414;
+            --text-white: #e5e5e5;
+            --font-main: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: var(--bg-black); font-family: var(--font-main); color: white; overflow-x: hidden; scroll-behavior: smooth; }
+
+        /* --- INTRO --- */
+        #intro-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: black; display: flex; justify-content: center; align-items: center; z-index: 9999; }
+        .netflix-word { color: var(--netflix-red); font-size: 8vw; font-weight: 900; letter-spacing: 12px; animation: netflixIntro 2s ease-in-out forwards; }
+        @keyframes netflixIntro { 0% { transform: scale(1); opacity: 0; } 30% { opacity: 1; } 80% { opacity: 1; transform: scale(1.1); } 100% { transform: scale(15); opacity: 0; } }
+
+        /* --- PROFILE SELECTION (This is now your "Home") --- */
+        #profile-screen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle, #222 0%, #000 100%); z-index: 8000; display: none; flex-direction: column; justify-content: center; align-items: center; }
+        .profile-list { display: flex; gap: 30px; margin-top: 40px; }
+        .profile-card { cursor: pointer; text-align: center; width: 150px; transition: 0.3s; }
+        .profile-img { width: 150px; height: 150px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 3rem; font-weight: bold; border: 4px solid transparent; }
+        .profile-card:hover { transform: scale(1.1); }
+        .profile-card:hover .profile-img { border-color: white; }
+        .profile-card p { margin-top: 15px; color: #808080; }
+
+        /* --- APP INTERFACE --- */
+        #app-interface { display: none; }
+        .navbar { position: fixed; top: 0; width: 100%; height: 70px; padding: 0 4%; display: flex; align-items: center; justify-content: space-between; z-index: 1000; background: linear-gradient(to bottom, rgba(0,0,0,0.9), transparent); }
+        .nav-left { display: flex; align-items: center; gap: 40px; }
+        .logo { color: var(--netflix-red); font-size: 1.8rem; font-weight: bold; cursor: pointer; }
+        .nav-links { display: flex; gap: 20px; list-style: none; font-size: 0.85rem; }
+        .nav-links li { cursor: pointer; color: #e5e5e5; transition: 0.3s; }
+        .nav-links li:hover { color: white; }
+
+        /* --- HERO --- */
+        .hero { height: 85vh; background-size: cover; background-position: center; display: flex; align-items: center; padding: 0 4%; position: relative; }
+        .hero-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to right, rgba(0,0,0,0.9) 20%, transparent 80%), linear-gradient(to top, var(--bg-black) 0%, transparent 20%); }
+        .hero-content { position: relative; z-index: 10; max-width: 750px; }
+        .hero-title { font-size: 4rem; font-weight: 900; margin: 15px 0; line-height: 1.1; }
+        .btn-play { padding: 12px 35px; border-radius: 4px; border: none; font-size: 1.1rem; font-weight: bold; cursor: pointer; background: white; color: black; transition: 0.2s; }
+        .btn-play:hover { background: rgba(255,255,255,0.8); }
+
+        /* --- CARDS --- */
+        .content-area { padding: 0 4%; margin-top: -100px; position: relative; z-index: 20; }
+        .card-row { display: flex; gap: 12px; padding: 20px 0; overflow-x: auto; scrollbar-width: none; }
+        .card { min-width: 280px; height: 160px; border-radius: 4px; cursor: pointer; position: relative; transition: 0.4s; background-size: cover; background-position: center; border: 1px solid #333; }
+        .card:hover { transform: scale(1.1); z-index: 30; border-color: white; }
+        .card-label { position: absolute; bottom: 0; width: 100%; padding: 10px; background: rgba(0,0,0,0.8); font-size: 0.85rem; font-weight: bold; }
+
+        /* --- MODAL --- */
+        #modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 7000; display: none; justify-content: center; align-items: center; }
+        .modal-content { background: #181818; padding: 40px; border-radius: 12px; max-width: 650px; width: 90%; position: relative; border: 1px solid #444; }
+        .close-modal { position: absolute; top: 15px; right: 20px; font-size: 2.5rem; cursor: pointer; color: white; }
+    </style>
+</head>
+<body>
+
+    <div id="intro-container"><div class="netflix-word">NETFLIX</div></div>
+
+    <div id="profile-screen">
+        <h1 style="font-size: 2.5rem; margin-bottom: 30px;">Who's watching?</h1>
+        <div class="profile-list">
+            <div class="profile-card" onclick="openArticle('ARTICLE_1')">
+                <div class="profile-img" style="background:#00a8e1">A1</div>
+                <p>ARTICLE 1</p>
+            </div>
+            <div class="profile-card" onclick="openArticle('ARTICLE_2')">
+                <div class="profile-img" style="background:#e50914">A2</div>
+                <p>ARTICLE 2</p>
+            </div>
+            <div class="profile-card" onclick="openArticle('ARTICLE_3')">
+                <div class="profile-img" style="background:#bd3900">A3</div>
+                <p>ARTICLE 3</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="app-interface">
+        <nav class="navbar">
+            <div class="nav-left">
+                <div class="logo" onclick="goBackToProfiles()">NETFLIX</div>
+                <ul class="nav-links">
+                    <li onclick="goBackToProfiles()">Home</li>
+                    <li onclick="showInfo('shows')">Shows</li>
+                    <li onclick="showInfo('movies')">Movies</li>
+                    <li onclick="showInfo('new')">New & Popular</li>
+                    <li onclick="showInfo('list')">My List</li>
+                </ul>
+            </div>
+        </nav>
+
+        <section class="hero" id="hero-bg">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <p style="font-weight:bold; letter-spacing:4px; color:var(--netflix-red);">GED0001 ACADEMIC SERIES</p>
+                <h1 class="hero-title" id="active-title">Title</h1>
+                <p id="active-desc" style="margin-bottom:25px; color:#e5e5e5; font-size: 1.1rem; line-height: 1.4;"></p>
+                <button class="btn-play" onclick="showSummary()">▶ Play Summary</button>
+            </div>
+        </section>
+
+        <div class="content-area">
+            <p style="font-size:1.4rem; font-weight:bold; margin-bottom: 10px;">Season 1: Files</p>
+            <div class="card-row">
+                <div id="card-1" class="card" onclick="openFile('annotations')"><div class="card-label">S1:E1 Annotations</div></div>
+                <div id="card-2" class="card" onclick="openFile('rpw')"><div class="card-label">S1:E2 Reading Worksheet</div></div>
+                <div id="card-3" class="card" onclick="openFile('organizer')"><div class="card-label">S1:E3 Graphic Organizer</div></div>
+                <div id="card-4" class="card" onclick="openFile('response')"><div class="card-label">S1:E4 Reader's Response</div></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal"><div class="modal-content"><span class="close-modal" onclick="closeModal()">&times;</span><h2 id="modal-title" style="color:var(--netflix-red); margin-bottom:15px;"></h2><div id="modal-body" style="line-height:1.6; font-size:1.1rem;"></div></div></div>
+
+    <script>
+        let currentKey = '';
+
+        const articleData = {
+            'ARTICLE_1': {
+                title: 'Technology Dependency',
+                desc: 'Are we losing ourselves to our screens? A critical analysis of digital over-reliance.',
+                summary: 'Exploring how technology impacts cognitive development and daily workflows.',
+                hero: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1200&auto=format',
+                thumbs: ['https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=500','https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=500','https://thumbs.dreamstime.com/b/religious-objects-prayer-meditation-sheet-brown-paper-middle-writing-religious-objects-prayer-441814034.jpg','https://images.unsplash.com/photo-1488190211105-8b0e65b80b4e?w=500'],
+                files: {
+                    annotations: 'https://docs.google.com/document/d/1PbyU5W_Mn3U-MqL5rYpx7waGx2GoGHzc/edit',
+                    rpw: 'https://drive.google.com/file/d/1LgTKq0FoPYp1uCLsApoKKDkaytSlhiPB/view',
+                    organizer: 'https://drive.google.com/file/d/1CyhIZkS4zFwJ0fKzGMF2fcnfFcts6qL3/view',
+                    response: 'https://drive.google.com/file/d/148jmR9rLSlnTNHSSNEeVimJnHjH-B2xG/view'
+                }
+            },
+            'ARTICLE_2': {
+                title: 'The False Promise of ChatGPT',
+                desc: 'AI is changing education, but is it actually teaching us? Uncover the limits of Generative AI.',
+                summary: 'A critique of AI versus human knowledge, focusing on engineering academic integrity.',
+                hero: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&auto=format',
+                thumbs: ['https://png.pngtree.com/thumb_back/fh260/background/20240522/pngtree-ai-generated-eye-matrix-cyber-technology-blue-background-image_15691968.jpg','https://png.pngtree.com/thumb_back/fh260/background/20240525/pngtree-futuristic-ai-technology-cityscape-blue-background-image_15799440.jpg','https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=500','https://images.unsplash.com/photo-1675271591211-126ad94e495d?w=500'],
+                files: {
+                    annotations: 'https://docs.google.com/document/d/1o-pcHaGi-6qC1FrJgsAbSiYlDh2dcfNj/edit',
+                    rpw: 'https://drive.google.com/file/d/1biZo4TmvzO43siHPxbCGJ8MP_O3XkAfQ/view',
+                    organizer: 'https://drive.google.com/file/d/1Trgg1BBP8HhmcKY3RaOtGIS_kfo0hI59/view',
+                    response: 'https://drive.google.com/file/d/1uoEHEAU1eadnFgNYluaErzzLIUT2LqZ6/view'
+                }
+            },
+            'ARTICLE_3': {
+                title: 'Handwriting & The Brain',
+                desc: 'The pen is mightier than the keyboard. Discover why physical writing still beats typing.',
+                summary: 'Neurological proof that handwriting improves memory retention compared to digital typing.',
+                hero: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?w=1200&auto=format',
+                thumbs: ['https://images.unsplash.com/photo-1517842645767-c639042777db?w=500','https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?w=500','https://images.unsplash.com/photo-1503551723145-6c040742065b?w=500','https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=500'],
+                files: {
+                    annotations: 'https://docs.google.com/document/d/15sWONI5Rn1OFVxme7fQaQyeUfzY2_-QK/edit',
+                    rpw: 'https://drive.google.com/file/d/11TZEAwWxYX_-4VbRpZHnKyqcjkE3dEt_/view',
+                    organizer: 'https://drive.google.com/file/d/1-nZSyzH8PhAtBqWp8d8YQ8lOqex4m0-r/view',
+                    response: 'https://drive.google.com/file/d/1HHjezYWc04dpxwVt6zuVaxOGPgYINS_m/view'
+                }
+            }
+        };
+
+        window.onload = () => setTimeout(() => {
+            document.getElementById('intro-container').style.display = 'none';
+            document.getElementById('profile-screen').style.display = 'flex';
+        }, 2000);
+
+        function openArticle(key) {
+            currentKey = key;
+            const data = articleData[key];
+            document.getElementById('profile-screen').style.display = 'none';
+            document.getElementById('app-interface').style.display = 'block';
+            
+            document.getElementById('active-title').innerText = data.title;
+            document.getElementById('active-desc').innerText = data.desc;
+            document.getElementById('hero-bg').style.backgroundImage = `url('${data.hero}')`;
+            
+            // Set Thumbnails
+            for(let i=1; i<=4; i++) {
+                document.getElementById(`card-${i}`).style.backgroundImage = `url('${data.thumbs[i-1]}')`;
+            }
+            window.scrollTo(0,0);
+        }
+
+        // --- THE HOME BUTTON FIX ---
+        function goBackToProfiles() {
+            document.getElementById('app-interface').style.display = 'none';
+            document.getElementById('profile-screen').style.display = 'flex';
+            closeModal();
+        }
+
+        function openFile(type) {
+            const url = articleData[currentKey].files[type];
+            window.open(url, '_blank');
+        }
+
+        function showSummary() { openModal("Episode Summary", articleData[currentKey].summary); }
+        function closeModal() { document.getElementById('modal').style.display = 'none'; }
+        function openModal(t, b) { 
+            document.getElementById('modal-title').innerText = t; 
+            document.getElementById('modal-body').innerHTML = b; 
+            document.getElementById('modal').style.display = 'flex'; 
+        }
+
+        function showInfo(type) {
+            if(type === 'list') {
+                openModal("My List: Contributors", "• Christian Atregenio<br>• Princess Lil Barredo<br>• Elmer Diamonon<br>• Louise Faye Florido<br>• Angel Mae Quitalig");
+            } else {
+                openModal("Info", "This category is currently being curated for the GED0001 series.");
+            }
+        }
+    </script>
+</body>
+</html>
